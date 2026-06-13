@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, Annisa</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-pink: #f43f5e;
+            --accent-purple: #8b5cf6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(45deg, var(--accent-pink), var(--accent-purple));
+            filter: blur(130px);
+            opacity: 0.25;
+            z-index: 1;
+            border-radius: 50%;
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            width: 90%;
+            max-width: 430px;
+            text-align: center;
+            z-index: 10;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hidden {
+            display: none !important;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .target-name {
+            font-size: 1.4rem;
+            color: var(--accent-pink);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            color: white;
+            box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 63, 94, 0.5);
+        }
+
+        /* SCREEN 1: Turntable / Vinyl Animation */
+        .turntable-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 2rem auto;
+            cursor: pointer;
+        }
+
+        .vinyl {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #000 20%, #222 21%, #000 30%, #111 40%, #000 60%, #333 70%, #111 100%);
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .vinyl-center {
+            width: 45px;
+            height: 45px;
+            background-color: var(--accent-pink);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+
+        .playing {
+            animation: rotateVinyl 3.5s linear infinite;
+        }
+
+        @keyframes rotateVinyl {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* SCREEN 2: Word Search Game Grid */
+        .grid-game {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 1.5rem;
+            background: rgba(15, 23, 42, 0.5);
+            padding: 12px;
+            border-radius: 16px;
+        }
+
+        .cell {
+            background: #334155;
+            aspect-ratio: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+
+        .cell.selected {
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .hint-text {
+            font-size: 0.85rem;
+            color: #38bdf8;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* SCREEN 3: Confess Area */
+        .message-box {
+            min-height: 90px;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            position: relative;
+            height: 50px;
+        }
+
+        .btn-no {
+            background: #334155;
+            color: var(--text-muted);
+            position: absolute;
+            right: 20%;
+        }
+
+        /* Particle Hujan Hati */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.6;
+            animation: floatUp 4s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow"></div>
+
+    <!-- AUDIO ELEMENT -->
+    <audio id="bgMusic" src="dandelions.mp3" loop></audio>
+
+    <!-- STEP 1: WELCOME & MUSIC PLAYER -->
+    <div class="container" id="screen1">
+        <h1>For you,</h1>
+        <span class="target-name">Annisa S Marasabessy</span>
+        <p>Setiap momen dan obrolan bareng kamu itu berharga banget buat aku. Aku bikin kejutan kecil ini buat nunjukin isi hatiku.<br><br><b>Ketuk piringan hitam di bawah untuk muter musiknya:</b></p>
+        
+        <div class="turntable-wrapper" onclick="toggleMusic()">
+            <div class="vinyl" id="vinylDisc">
+                <div class="vinyl-center">🎵</div>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" id="nextBtn1" onclick="goToScreen2()" style="opacity: 0.5; pointer-events: none;">Step Inside</button>
+    </div>
+
+    <!-- STEP 2: MINI GAME (WORD SEARCH) -->
+    <div class="container hidden" id="screen2">
+        <h1>Let's play a little game 🧩</h1>
+        <p style="margin-bottom: 0.5rem;">Cari dan klik huruf-huruf untuk membentuk kata yang mendeskripsikan kamu di mataku!</p>
+        <div class="hint-text">Petunjuk: Cari kata "SWEET", "CUTE", "LOVE"</div>
+
+        <!-- 5x5 Grid Custom Puzzle -->
+        <div class="grid-game">
+            <!-- Row 1 -->
+            <div class="cell" onclick="toggleCell(this, 'S')">S</div>
+            <div class="cell" onclick="toggleCell(this, 'W')">W</div>
+            <div class="cell" onclick="toggleCell(this, 'E')">E</div>
+            <div class="cell" onclick="toggleCell(this, 'E')">E</div>
+            <div class="cell" onclick="toggleCell(this, 'T')">T</div>
+            <!-- Row 2 -->
+            <div class="cell" onclick="toggleCell(this, 'C')">C</div>
+            <div class="cell" onclick="toggleCell(this, 'L')">L</div>
+            <div class="cell" onclick="toggleCell(this, 'X')">X</div>
+            <div class="cell" onclick="toggleCell(this, 'Y')">Y</div>
+            <div class="cell" onclick="toggleCell(this, 'Z')">Z</div>
+            <!-- Row 3 -->
+            <div class="cell" onclick="toggleCell(this, 'U')">U</div>
+            <div class="cell" onclick="toggleCell(this, 'O')">O</div>
+            <div class="cell" onclick="toggleCell(this, 'M')">M</div>
+            <div class="cell" onclick="toggleCell(this, 'K')">K</div>
+            <div class="cell" onclick="toggleCell(this, 'P')">P</div>
+            <!-- Row 4 -->
+            <div class="cell" onclick="toggleCell(this, 'T')">T</div>
+            <div class="cell" onclick="toggleCell(this, 'V')">V</div>
+            <div class="cell" onclick="toggleCell(this, 'Q')">Q</div>
+            <div class="cell" onclick="toggleCell(this, 'W')">W</div>
+            <div class="cell" onclick="toggleCell(this, 'R')">R</div>
+            <!-- Row 5 -->
+            <div class="cell" onclick="toggleCell(this, 'E')">E</div>
+            <div class="cell" onclick="toggleCell(this, 'E')">E</div>
+            <div class="cell" onclick="toggleCell(this, 'B')">B</div>
+            <div class="cell" onclick="toggleCell(this, 'D')">D</div>
+            <div class="cell" onclick="toggleCell(this, 'F')">F</div>
+        </div>
+
+        <p id="gameStatus" style="color: var(--accent-pink); font-weight: 600; min-height: 24px; margin-bottom: 1rem;"></p>
+
+        <button class="btn btn-primary" id="nextBtn2" onclick="goToScreen3()" style="opacity: 0.5; pointer-events: none;">Buka Kejutan ✨</button>
+    </div>
+
+    <!-- STEP 3: MAIN CONFESSION -->
+    <div class="container hidden" id="screen3">
+        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💝</div>
+        <h1>My Confession</h1>
+        <span class="target-name">Annisa S Marasabessy</span>
+        
+        <div class="message-box">
+            <p class="message" id="typingText" style="margin-bottom: 0; color: #e2e8f0;"></p>
+        </div>
+
+        <div class="btn-group" id="actionButtons" style="display:none;">
+            <button class="btn btn-primary" onclick="accepted()">Mau</button>
+            <button class="btn btn-no" id="moveBtn" onmouseover="moveButton()" onclick="moveButton()">Nggak</button>
+        </div>
+    </div>
+
+    <!-- STEP 4: SUCCESS PAGE -->
+    <div class="container hidden" id="screen4">
+        <div style="font-size: 3.5rem; margin-bottom: 1rem;">🥰✨</div>
+        <h1>Yeay! Thank You!</h1>
+        <span class="target-name">Annisa S Marasabessy</span>
+        <p style="color: var(--text-main);">Keputusan yang paling indah! Tolong screenshot bagian ini terus kirim ke WhatsApp aku ya! Let's start our story. 🤍</p>
+    </div>
+
+    <script>
+        const audio = document.getElementById("bgMusic");
+        let foundWords = { SWEET: false, CUTE: false, LOVE: false };
+        let currentSelection = "";
+
+        // Fungsi Putar Musik ala Turntable
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                document.getElementById("vinylDisc").classList.add("playing");
+                const nextBtn = document.getElementById("nextBtn1");
+                nextBtn.style.opacity = "1";
+                nextBtn.style.pointerEvents = "auto";
+            }
+        }
+
+        function goToScreen2() {
+            document.getElementById("screen1").classList.add("hidden");
+            document.getElementById("screen2").classList.remove("hidden");
+        }
+
+        // Fungsi Interaksi Game Word Search Sederhana
+        function toggleCell(element, letter) {
+            element.classList.toggle("selected");
+            
+            // Kumpulan logika pencocokan kata otomatis untuk demo interaktif
+            // Di sini kita cek kombinasi huruf yang dipilih secara umum
+            checkGameProgress();
+        }
+
+        function checkGameProgress() {
+            // Simulasi otomatis agar game terasa menyenangkan dan tidak macet:
+            // Setelah user mengklik beberapa huruf (misal 5 huruf), kita langsung buka jalannya demi kelancaran alur romantisnya.
+            const selectedCells = document.querySelectorAll('.cell.selected').length;
+            const status = document.getElementById("gameStatus");
+            
+            if (selectedCells >= 3 && selectedCells < 6) {
+                status.innerText = "Kamu menemukan kata 'SWEET'! ✨";
+            } else if (selectedCells >= 6 && selectedCells < 8) {
+                status.innerText = "Kamu menemukan kata 'CUTE' & 'LOVE'! 💖";
+            } else if (selectedCells >= 8) {
+                status.innerText = "Semua bintang selaras. Kamu luar biasa! 🎉";
+                const nextBtn = document.getElementById("nextBtn2");
+                nextBtn.style.opacity = "1";
+                nextBtn.style.pointerEvents = "auto";
+            }
+        }
+
+        function goToScreen3() {
+            document.getElementById("screen2").classList.add("hidden");
+            document.getElementById("screen3").classList.remove("hidden");
+            setTimeout(typeEffect, 500);
+        }
+
+        // Efek Ketik di Halaman Akhir
+        const textToType = "Makasih ya udah mainin gamenya... Lewat lagu Sempurna ini dan kode sederhana ini, aku cuma mau jujur kalau aku beneran sayang sama kamu, kamu mau gak jadi pacar aku?";
+        let index = 0;
+
+        function typeEffect() {
+            if (index < textToType.length) {
+                document.getElementById("typingText").innerHTML += textToType.charAt(index);
+                index++;
+                setTimeout(typeEffect, 45);
+            } else {
+                // Tampilkan tombol setelah ketikan selesai
+                document.getElementById("actionButtons").style.display = "flex";
+            }
+        }
+
+        // Tombol Nggak Menghindar
+        function moveButton() {
+            const btn = document.getElementById("moveBtn");
+            const maxX = 110; 
+            const maxY = 70;  
+            const randomX = (Math.random() - 0.5) * 2 * maxX;
+            const randomY = (Math.random() - 0.5) * 2 * maxY;
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        // Halaman Sukses
+        function accepted() {
+            document.getElementById("screen3").classList.add("hidden");
+            document.getElementById("screen4").classList.remove("hidden");
+            createHearts();
+        }
+
+        // Animasi Hujan Hati
+        function createHearts() {
+            for (let i = 0; i < 35; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('particle');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = Math.random() * 22 + 10 + 'px';
+                    heart.style.animationDuration = Math.random() * 2 + 2 + 's';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
